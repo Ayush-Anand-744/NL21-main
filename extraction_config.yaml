@@ -4,29 +4,42 @@
 # ============================================================
 
 # Full path to the folder containing FY* subfolders
-base_path: "C:\\Users\\ayush\\Downloads\\All_NLs_Database\\ALL_NLs"
+base_path: "C:\\Users\\ayush\\Downloads\\downloaders-main\\downloaders-main\\outputs"
 
 # Fiscal years to process — list one or more
 fiscal_years:
   # - FY2025
-  - FY_26_(2025-2026)
+  - FY26
 
-quarters:
-  - Q1
-  - Q2
-  - Q3
+quarters: [Q4]
+ # - Q1
+ # - Q2
+ # - Q3
 
 # Full path to the master Excel output file
-master_sheet_path: "C:\\Users\\ayush\\Downloads\\All_NLs_Database\\ALL_NLs\\NL21_Master.xlsx"
+master_sheet_path: "C:\\Users\\ayush\\Downloads\\downloaders-main\\downloaders-main\\outputs\\NL21_Master.xlsx"
 
 # Full path to the processed log file (.json)
 # Do NOT delete this file between runs — it enables incremental extraction.
-processed_log_path: "C:\\Users\\ayush\\Downloads\\All_NLs_Database\\ALL_NLs\\.nl21_processed_log.json"
+processed_log_path: "C:\\Users\\ayush\\Downloads\\downloaders-main\\downloaders-main\\outputs\\.nl21_processed_log.json"
+
+# Full path to the manifest CSV file (auto-generated during scan phase)
+manifest_csv_path: "C:\\Users\\ayush\\Downloads\\downloaders-main\\downloaders-main\\outputs\\NL21_manifest.csv"
+
+# Full path to the organised PDF output root (optional, used by organise command)
+organised_output_root: "C:\\Users\\ayush\\Downloads\\downloaders-main\\downloaders-main\\outputs\\organised"
 
 # How to handle consolidated PDFs
-# 'dynamic' = scan pages using keyword detection to find the NL-21 section
+# 'dynamic' = scan using keyword detection to find the NL-21 section
 # 'skip'    = ignore all consolidated PDFs entirely
-consolidated_mode: skip
+consolidated_mode: dynamic
+
+# ============================================================
+#  YEAR SELECTION
+# ============================================================
+# 'both'    = current year + previous year columns
+# 'current' = current year only
+year_selection: both
 
 # ============================================================
 #  KEYWORD DETECTION  (used in dynamic mode)
